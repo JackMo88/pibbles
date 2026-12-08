@@ -1,6 +1,26 @@
 <!DOCTYPE html>
 <html lang="en">
 	<head>
+<script>
+/* GitHub Pages: the 37 MB engine file is stored gzip-compressed (index.wasm.gz) and unpacked here. */
+(function () {
+	const origFetch = window.fetch.bind(window);
+	window.fetch = function (input, init) {
+		const url = typeof input === "string" ? input : (input && input.url) || "";
+		if (/index\.wasm(\?.*)?$/.test(url) && "DecompressionStream" in window) {
+			return origFetch(url.replace(/index\.wasm/, "index.wasm.gz"), init).then(function (r) {
+				if (!r.ok) { return r; }
+				return new Response(r.body.pipeThrough(new DecompressionStream("gzip")), {
+					status: 200,
+					headers: { "Content-Type": "application/wasm", "Content-Length": "37686550" }
+				});
+			});
+		}
+		return origFetch(input, init);
+	};
+})();
+</script>
+
 		<meta charset="utf-8">
 		<meta name="viewport" content="width=device-width, user-scalable=no, initial-scale=1.0">
 		<title>Cropsyfarm</title>
