@@ -16,6 +16,9 @@
 				});
 			});
 		}
+		if (/index\.pck(\?.*)?$/.test(url)) { /* new builds must not come from the browser cache */
+			return origFetch(url.replace(/index\.pck(\?.*)?$/, "index.pck?v=1038280"), init);
+		}
 		return origFetch(input, init);
 	};
 })();
