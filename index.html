@@ -5,7 +5,7 @@
 /* Update check: index.html may come from the browser cache for up to 10 minutes. If the server has a
    newer build (version.txt is never cached), load the page again under a new address. */
 (function () {
-	var mine = "index.pck?v=1437484";
+	var mine = "index.pck?v=1523096";
 	fetch("version.txt?t=" + Date.now(), { cache: "no-store" }).then(function (r) { return r.ok ? r.text() : ""; }).then(function (v) {
 		v = (v || "").trim();
 		var tag = v.split("=")[1];
@@ -30,7 +30,7 @@
 			});
 		}
 		if (/index\.pck(\?.*)?$/.test(url)) { /* new builds must not come from the browser cache */
-			return origFetch(url.replace(/index\.pck(\?.*)?$/, "index.pck?v=1437484"), init);
+			return origFetch(url.replace(/index\.pck(\?.*)?$/, "index.pck?v=1523096"), init);
 		}
 		return origFetch(input, init);
 	};
@@ -147,7 +147,7 @@ body {
 
 		<script src="index.js"></script>
 		<script>
-const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":1437484,"index.wasm":37686550},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
+const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":1523096,"index.wasm":37686550},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
 const GODOT_THREADS_ENABLED = false;
 const engine = new Engine(GODOT_CONFIG);
 
