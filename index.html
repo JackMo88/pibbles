@@ -2,6 +2,19 @@
 <html lang="en">
 	<head>
 <script>
+/* Update check: index.html may come from the browser cache for up to 10 minutes. If the server has a
+   newer build (version.txt is never cached), load the page again under a new address. */
+(function () {
+	var mine = "index.pck?v=1437484";
+	fetch("version.txt?t=" + Date.now(), { cache: "no-store" }).then(function (r) { return r.ok ? r.text() : ""; }).then(function (v) {
+		v = (v || "").trim();
+		var tag = v.split("=")[1];
+		if (v && v !== mine && location.search.indexOf("v=" + tag) < 0) {
+			location.replace(location.pathname + "?v=" + tag);
+		}
+	}).catch(function () {});
+})();
+
 /* GitHub Pages: the 37 MB engine file is stored gzip-compressed (index.wasm.gz) and unpacked here. */
 (function () {
 	const origFetch = window.fetch.bind(window);
